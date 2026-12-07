@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUNAT Conecta - Formaliza tu negocio</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/emprendedor.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <h2>SUNAT Conecta</h2>
+            <span>Perfil: emprendedor</span>
+        </div>
+
+        <nav class="nav">
+            <a href="#">Inicio</a>
+            <a href="#formalizar" id="menuFormalizar">Formalizar</a>
+            <a href="#requisitos" id="menuRequisitos">Requisitos</a>
+            <a href="#ayuda" id="menuAyuda">Ayuda</a>
+            <a href="#" id="cambiarPerfil" class="perfil-link">Cambiar perfil ›</a>
+        </nav>
+
+        <div class="perfiles oculto" id="perfiles">
+            <a href="index.html">Trabajador independiente</a>
+            <a href="emprendedor.html">Emprendedor</a>
+            <a href="empresario.html">Pequeño empresario</a>
+        </div>
+    </header>
+    <main class="hero">
+        <section class="hero-image">
+            <div class="image-card">
+                <h3>SC</h3>
+                 <p>Emprendedor</p>
+            </div>
+        </section>
+
+        <section class="hero-content">
+            <h1>Formaliza tu negocio</h1>
+            <p>
+                Guía en tres pasos para completar tus datos, adjuntar tus requisitos
+                y revisar tu información antes de registrarla
+            </p>
+            <button type="button" class="primary-btn" id="btnComenzar">Ver mi avance</button>
+        </section>
+    </main>
+
+    <!--Sección Formalizar-->
+    <section class="section servicios" id="formalizar">
+        <div class="section-title">
+            <h2>Guía de Formalización</h2>
+            <p>Tu avance se guarda en este navegador</p>
+        </div>
+
+        <div class="cards">
+            <article class="card">
+                <div class="icon-box">PAS</div>
+                <h3 id="txtPaso">Paso 2 de 3 · Documentos</h3>
+                <p>1. Datos &gt; 2. Requisitos &gt; 3. Revisión</p>
+                <progress id="barra" value="2" max="3" aria-label="Avance de formalización"></progress>
+            </article>
+
+            <article class="card" id="requisitos">
+                <div class="icon-box">DOC</div>
+                <h3 id="txtTitulo">Requisitos y documentos</h3>
+
+                <!--Paso 1-->
+                <div class="oculto" id="paso1">
+                    <label for="txtNombre">Nombre completo</label>
+                    <input type="text" id="txtNombre">
+                    <label for="txtDni">DNI (8 dígitos)</label>
+                    <input type="text" id="txtDni" maxlength="8">
+                </div>
+
+                <!--Paso 2-->
+                <div id="paso2">
+                    <p id="itemDatos">[✓] Datos de identidad · Completo</p>
+                    <p id="itemNegocio">[ &nbsp;] Información del negocio · Pendiente</p>
+                    <input type="file" id="archivo" class="oculto" accept=".pdf,.jpg,.png">
+                    <div class="botones">
+                        <button type="button" class="btn" id="btnAdjuntar">Adjuntar documento</button>
+                        <button type="button" class="btn" id="btnVer">Ver requisitos</button>
+                        <button type="button" class="btn oculto" id="btnQuitar">Quitar documento</button>
+                    </div>
+                    <ul class="detalle oculto" id="lista">
+                        <li>DNI vigente</li>
+                        <li>Documento con nombre, dirección y actividad del negocio</li>
+                        <li>Formato PDF, JPG o PNG de hasta 2 MB</li>
+                    </ul>
+                    <p class="urgente" id="txtAlerta">! Falta información para continuar.</p>
+                </div>
+
+                <!--Paso 3-->
+                <div class="oculto" id="paso3">
+                    <p id="resumenNombre"></p>
+                    <p id="resumenDni"></p>
+                    <p id="resumenDoc"></p>
+                    <p>Usa Anterior si necesitas corregir algo.</p>
+                </div>
+
+                <p class="mensaje" id="msjRequisitos" role="status"></p>
+            </article>
+
+            <article class="card">
+                <div class="icon-box">AVA</div>
+                <h3>Avance guardado</h3>
+                <p>Puedes volver atrás sin perder tu información</p>
+                <div class="botones">
+                    <button type="button" class="btn" id="btnAnterior">Anterior</button>
+                    <button type="button" class="btn btn--rojo" id="btnContinuar">Continuar*</button>
+                </div>
+                <p class="mensaje" id="msjAvance" role="status"></p>
+                <p>* Continuar al completar requisitos.</p>
+            </article>
+        </div>
+    </section>
+
+    <!--Sección Ayuda-->
+    <section class="section portafolio" id="ayuda">
+        <div class="section-title">
+            <h2>Asistente virtual tributario (IA)</h2>
+            <p>Simulación interactiva, respuesta orientativa; verifica la fuente</p>
+        </div>
+
+        <div class="cards cards--una">
+            <article class="card">
+                <div class="icon-box">IA</div>
+                <form id="formConsulta">
+                    <label for="txtPregunta">¿Qué documentos necesito?</label>
+                    <input type="text" id="txtPregunta" placeholder="Escribe tu consulta...">
+                    <div class="botones">
+                        <button type="submit" class="btn btn--rojo">Consultar</button>
+                        <button type="button" class="btn" id="btnLeer">Leer respuesta</button>
+                    </div>
+                </form>
+                <p class="mensaje" id="msjRespuesta" role="status"></p>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Copyright &copy; 2026 - Gian Franco Gaviria Huaman</p>
+    </footer>
+
+    <script src="js/emprendedor.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+/*Pantalla emprendedor*/
+progress{
+    width: 100%;
+    height: 14px;
+    margin-top: 14px;
+    accent-color: #123b68;
+}
+
+#paso2 .urgente{
+    margin-top: 6px;
+}
+
+#itemNegocio{
+    overflow-wrap: anywhere;
+}

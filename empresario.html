@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUNAT Conecta - Gestión tributaria</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/empresario.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <h2>SUNAT Conecta</h2>
+            <span>Perfil: pequeño empresario</span>
+        </div>
+
+        <nav class="nav">
+            <a href="#">Inicio</a>
+            <a href="#simulador" id="menuSimulador">Simulador</a>
+            <a href="#historial" id="menuHistorial">Historial</a>
+            <a href="#declaraciones" id="menuDeclaraciones">Declaraciones</a>
+            <a href="#" id="cambiarPerfil" class="perfil-link">Cambiar perfil ›</a>
+        </nav>
+
+        <div class="perfiles oculto" id="perfiles">
+            <a href="index.html">Trabajador independiente</a>
+            <a href="emprendedor.html">Emprendedor</a>
+            <a href="empresario.html">Pequeño empresario</a>
+        </div>
+    </header>
+    <main class="hero">
+        <section class="hero-image">
+            <div class="image-card">
+                <h3>SC</h3>
+                 <p>Pequeño Empresario</p>
+            </div>
+        </section>
+
+        <section class="hero-content">
+            <h1>Gestión tributaria</h1>
+            <p>
+                Simula tus obligaciones, revisa tu historial y confirma tu declaración mensual
+                después de verificar los datos
+            </p>
+            <button type="button" class="primary-btn" id="btnComenzar">Ir al simulador</button>
+        </section>
+    </main>
+
+    <!--Sección Gestión-->
+    <section class="section servicios">
+        <div class="section-title">
+            <h2>Tu Gestión del Mes</h2>
+            <p>Datos y cálculos de ejemplo, no son oficiales</p>
+        </div>
+
+        <div class="cards">
+            <article class="card" id="simulador">
+                <div class="icon-box">SIM</div>
+                <h3>Simulador de obligaciones</h3>
+                <form id="formSimulador">
+                    <label for="selPeriodo">Periodo</label>
+                    <select id="selPeriodo">
+                        <option>Octubre</option>
+                        <option selected>Noviembre</option>
+                        <option>Diciembre</option>
+                    </select>
+                    <label for="txtIngresos">Ingresos (S/)</label>
+                    <input type="text" id="txtIngresos" value="5 000.00">
+                    <div class="botones">
+                        <button type="submit" class="btn btn--rojo">Calcular</button>
+                    </div>
+                </form>
+                <p class="estimacion" id="txtEstimacion">Estimación: S/ 350</p>
+                <p class="mensaje" id="msjSimulador" role="status"></p>
+                <p>Ejemplo referencial, no es un cálculo oficial.</p>
+                <div class="botones">
+                    <button type="button" class="btn" id="btnDesglose">Ver desglose</button>
+                    <button type="button" class="btn" id="btnPlazos">Ver plazos y riesgos</button>
+                </div>
+                <ul class="detalle oculto" id="desglose">
+                    <li id="desgloseIngresos">Ingresos: S/ 5000.00</li>
+                    <li>Tasa de ejemplo: 7 %</li>
+                    <li id="desgloseTotal">Estimación: S/ 350</li>
+                </ul>
+                <ul class="detalle oculto" id="plazos">
+                    <li>Fecha límite de ejemplo: 15 del mes siguiente</li>
+                    <li>Declarar fuera de plazo puede generar multas e intereses</li>
+                    <li>Un importe mal ingresado puede requerir una rectificatoria</li>
+                </ul>
+            </article>
+
+            <article class="card" id="historial">
+                <div class="icon-box">HIS</div>
+                <h3>Historial de operaciones</h3>
+                <p class="oculto" id="itemDiciembre">Diciembre · Declaración · Enviada</p>
+                <p id="itemNoviembre">Noviembre · Declaración · En revisión</p>
+                <p>Octubre · Declaración · Enviada</p>
+                <div class="botones">
+                    <button type="button" class="btn" id="btnHistorial">Ver historial</button>
+                </div>
+                <ul class="detalle oculto" id="anteriores">
+                    <li>Septiembre · Declaración · Enviada</li>
+                    <li>Agosto · Declaración · Enviada</li>
+                </ul>
+            </article>
+
+            <article class="card" id="declaraciones">
+                <div class="icon-box">DEC</div>
+                <h3>Declaración mensual · Revisar</h3>
+                <p id="txtResumen">Periodo: noviembre | Importe: S/ 350</p>
+                <p class="urgente" id="txtEstado">Estado: pendiente de confirmación</p>
+                <div class="botones">
+                    <button type="button" class="btn" id="btnCorregir">Corregir datos</button>
+                    <button type="button" class="btn btn--rojo" id="btnConfirmar">Confirmar envío</button>
+                </div>
+                <p class="mensaje" id="msjDeclaracion" role="status"></p>
+                <p id="txtConstancia">Seguimiento / constancia al enviar.</p>
+            </article>
+        </div>
+    </section>
+
+    <!--Sección Asistente-->
+    <section class="section portafolio">
+        <div class="section-title">
+            <h2>Asistente IA · Revisión orientativa</h2>
+            <p>Simulación interactiva, no reemplaza una revisión profesional</p>
+        </div>
+
+        <div class="cards cards--una">
+            <article class="card">
+                <div class="icon-box">IA</div>
+                <h3>Identifica dudas antes de confirmar.</h3>
+                <div class="botones">
+                    <button type="button" class="btn" id="btnRevisar">Revisar sugerencia</button>
+                </div>
+                <p class="mensaje" id="msjRevision" role="status"></p>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Copyright &copy; 2026 - Gian Franco Gaviria Huaman</p>
+    </footer>
+
+    <script src="js/empresario.js"></script>
+
+</body>
+</html>

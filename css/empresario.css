@@ -1,0 +1,11 @@
+/*Pantalla pequeño empresario*/
+.card .estimacion{
+    color: #123b68;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.card .enviada{
+    color: #123b68;
+}

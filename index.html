@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUNAT Conecta - Mis obligaciones</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <h2>SUNAT Conecta</h2>
+            <span>Perfil: trabajador independiente</span>
+        </div>
+
+        <nav class="nav">
+            <a href="#">Inicio</a>
+            <a href="#calendario" id="menuCalendario">Calendario</a>
+            <a href="#pendientes" id="menuPendientes">Pendientes</a>
+            <a href="#consultar" id="menuConsultar">Consultar</a>
+            <a href="#" id="cambiarPerfil" class="perfil-link">Cambiar perfil ›</a>
+        </nav>
+
+        <div class="perfiles oculto" id="perfiles">
+            <a href="index.html">Trabajador independiente</a>
+            <a href="emprendedor.html">Emprendedor</a>
+            <a href="empresario.html">Pequeño empresario</a>
+        </div>
+    </header>
+    <main class="hero">
+        <section class="hero-image">
+            <div class="image-card">
+                <h3>SC</h3>
+                 <p>Trabajador Independiente</p>
+            </div>
+        </section>
+
+        <section class="hero-content">
+            <h1>Mis obligaciones</h1>
+            <p>
+                Busca un servicio tributario, revisa tus vencimientos, programa recordatorios
+                y consulta tus trámites en un solo lugar
+            </p>
+            <form class="buscador" id="formBuscar">
+                <input type="text" id="txtBuscar" placeholder="Buscar servicio tributario..." aria-label="Buscar servicio tributario">
+                <button type="submit" class="primary-btn">Buscar</button>
+            </form>
+            <p class="mensaje" id="msjBuscar" role="status"></p>
+        </section>
+    </main>
+
+    <!--Sección Pendientes-->
+    <section class="section servicios" id="pendientes">
+        <div class="section-title">
+            <h2>Tus Pendientes</h2>
+            <p>Vencimientos, calendario y consultas rápidas con datos de ejemplo</p>
+        </div>
+
+        <div class="cards">
+            <article class="card">
+                <div class="icon-box icon-box--rojo">!</div>
+                <h3>Próximo vencimiento</h3>
+                <p class="urgente">! URGENTE · Declaración mensual</p>
+                <p>Vence: 15 dic. | Pendientes: 2</p>
+                <div class="botones">
+                    <button type="button" class="btn btn--rojo" id="btnDetalle">Ver detalle</button>
+                    <button type="button" class="btn" id="btnObligaciones">Ver obligaciones</button>
+                </div>
+                <div class="detalle oculto" id="detalle">
+                    <p>Declaración mensual de noviembre. Estado: pendiente de presentar.</p>
+                    <p>Datos de ejemplo, verifica tu cronograma oficial.</p>
+                </div>
+                <ul class="detalle oculto" id="obligaciones">
+                    <li>15 dic. - Declaración mensual</li>
+                    <li>18 dic. - Revisión de recibos por honorarios</li>
+                </ul>
+            </article>
+
+            <article class="card" id="calendario">
+                <div class="icon-box">CAL</div>
+                <h3>Calendario tributario</h3>
+                <div class="mes">
+                    <span>Diciembre (ejemplo)</span>
+                    <button type="button" class="flecha" id="btnAtras" aria-label="Semana anterior">‹</button>
+                    <button type="button" class="flecha" id="btnSiguiente" aria-label="Semana siguiente">›</button>
+                </div>
+                <table class="tabla-dias">
+                    <tr>
+                        <th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th>
+                    </tr>
+                    <tr id="dias">
+                        <td>14</td><td>[15]</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td>
+                    </tr>
+                </table>
+                <p id="txtRecordatorio">Recordatorio activo: correo</p>
+                <div class="botones">
+                    <button type="button" class="btn" id="btnEditar">Editar recordatorio</button>
+                    <button type="button" class="btn" id="btnEliminar">Eliminar</button>
+                </div>
+                <form class="detalle oculto" id="formRecordatorio" novalidate>
+                    <label for="selMedio">Medio del recordatorio</label>
+                    <select id="selMedio">
+                        <option value="correo">Correo</option>
+                        <option value="SMS">SMS</option>
+                        <option value="notificación">Notificación</option>
+                    </select>
+                    <label for="txtFecha">Fecha (del 1 al 15 de diciembre)</label>
+                    <input type="date" id="txtFecha" min="2026-12-01" max="2026-12-15">
+                    <div class="botones">
+                        <button type="submit" class="btn btn--rojo">Guardar</button>
+                        <button type="button" class="btn" id="btnCancelar">Cancelar</button>
+                    </div>
+                </form>
+                <p class="mensaje" id="msjRecordatorio" role="status"></p>
+                <button type="button" class="btn oculto" id="btnDeshacer">Deshacer</button>
+            </article>
+
+            <article class="card" id="consultar">
+                <div class="icon-box">CON</div>
+                <h3>Consulta rápida</h3>
+                <p>Revisa tus recibos por honorarios y el estado de tus trámites</p>
+                <div class="botones">
+                    <button type="button" class="btn" id="btnRecibos">Recibos por honorarios</button>
+                    <button type="button" class="btn" id="btnTramites">Consultar trámites</button>
+                </div>
+                <ul class="detalle oculto" id="recibos">
+                    <li>E001-12 - S/ 800.00 - Emitido</li>
+                    <li>E001-11 - S/ 450.00 - Emitido</li>
+                </ul>
+                <ul class="detalle oculto" id="tramites">
+                    <li>Suspensión de retenciones - En proceso</li>
+                    <li>Actualización de RUC - Atendido</li>
+                </ul>
+                <p id="txtConsulta">Consulta guardada para continuar.</p>
+            </article>
+        </div>
+    </section>
+
+    <!--Sección Asistente-->
+    <section class="section portafolio">
+        <div class="section-title">
+            <h2>Asistente IA · Sugerencia</h2>
+            <p>Simulación interactiva, no es información oficial</p>
+        </div>
+
+        <div class="cards cards--una">
+            <article class="card">
+                <div class="icon-box">IA</div>
+                <h3 id="txtSugerencia">Revisa tu próximo vencimiento.</h3>
+                <p>Verifica siempre las fechas en la fuente oficial</p>
+                <div class="botones">
+                    <a class="btn" href="https://www.gob.pe/sunat" target="_blank">Ver fuente oficial</a>
+                    <button type="button" class="btn" id="btnDescartar">Descartar</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Copyright &copy; 2026 - Gian Franco Gaviria Huaman</p>
+    </footer>
+
+    <script src="js/index.js"></script>
+
+</body>
+</html>
